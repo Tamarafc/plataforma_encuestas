@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}Iniciar sesión | Plataforma de Encuestas{% endblock %}
+
+{% block contenido %}
+<h1 style="color: #147d92;">Iniciar sesión</h1>
+
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+
+    {% if form.errors %}
+    <p style="color: #b42318;">Usuario o contraseña incorrectos. Inténtalo nuevamente.</p>
+    {% endif %}
+
+    <p>
+        <label for="id_username">Usuario:</label><br>
+        <input type="text" name="username" id="id_username" required autofocus
+               style="padding: 0.5rem; width: 18rem;">
+    </p>
+    <p>
+        <label for="id_password">Contraseña:</label><br>
+        <input type="password" name="password" id="id_password" required
+               style="padding: 0.5rem; width: 18rem;">
+    </p>
+
+    <button type="submit" style="padding: 0.5rem 1.2rem;">Entrar</button>
+</form>
+{% endblock %}

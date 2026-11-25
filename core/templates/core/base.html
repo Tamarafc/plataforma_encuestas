@@ -23,6 +23,17 @@
         <nav>
             <a href="{% url 'inicio' %}">Inicio</a>
             {% block menu %}{% endblock %}
+                        <span style="margin-left: auto;">
+                {% if user.is_authenticated %}
+                <span style="color: white;">Hola, {{ user.username }}</span>
+                <form action="{% url 'logout' %}" method="post" style="display: inline; margin-left: 0.8rem;">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+                {% endif %}
+            </span>
         </nav>
     </header>
 
