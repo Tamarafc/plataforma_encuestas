@@ -46,7 +46,9 @@ Para comprobar la página personalizada de error, visita `http://127.0.0.1:8000/
 
 1. Crear y activar un entorno virtual, y luego instalar las dependencias:
    pip install -r requirements.txt
-2. Ejecutar el script `scripts_sql/crear_base_datos.sql` en MySQL (por ejemplo, en la       pestaña SQL de phpMyAdmin). Crea la base de datos, el usuario y sus permisos. 
+2. Ejecutar en MySQL (por ejemplo, en la pestaña SQL de phpMyAdmin), en este orden:
+   - `scripts_sql/01_crear_base_datos.sql`: crea la base de datos.
+   - `scripts_sql/02_crear_usuario_permisos.sql`: crea el usuario y sus permisos.
 3. Copiar .env.example como .env y completar sus valores:
    Copy-Item .env.example .env
 4. Aplicar las migraciones:
