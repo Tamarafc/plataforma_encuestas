@@ -31,6 +31,14 @@
     <header>
         <nav>
             <a href="{% url 'inicio' %}">Inicio</a>
+                        {% if user.is_authenticated %}
+            <a href="{% url 'encuesta_lista' %}">Encuestas</a>
+            <a href="{% url 'pregunta_lista' %}">Preguntas</a>
+            <a href="{% url 'opcion_lista' %}">Opciones</a>
+            <a href="{% url 'participacion_lista' %}">Participaciones</a>
+            <a href="{% url 'respuesta_lista' %}">Respuestas</a>
+            <a href="{% url 'historial_lista' %}">Historial</a>
+            {% endif %}
             {% block menu %}{% endblock %}
                         <span style="margin-left: auto;">
                 {% if user.is_authenticated %}
