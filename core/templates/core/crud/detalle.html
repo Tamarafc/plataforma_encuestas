@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}{{ titulo_singular }} | Plataforma de Encuestas{% endblock %}
+
+{% block contenido %}
+<h1 style="color: #147d92;">{{ titulo_singular }}: {{ object }}</h1>
+
+<table>
+    {% for etiqueta, valor in datos %}
+    <tr>
+        <th style="width: 30%;">{{ etiqueta }}</th>
+        <td>{{ valor }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p style="margin-top: 1.2rem;">
+    <a class="boton" href="{% url prefijo|add:'_editar' object.pk %}">Editar</a>
+    <a class="boton boton-peligro" href="{% url prefijo|add:'_eliminar' object.pk %}">Eliminar</a>
+    <a href="{% url prefijo|add:'_lista' %}">Volver a la lista</a>
+</p>
+{% endblock %}

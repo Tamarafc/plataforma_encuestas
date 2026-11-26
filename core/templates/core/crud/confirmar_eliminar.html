@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}Eliminar {{ titulo_singular|lower }} | Plataforma de Encuestas{% endblock %}
+
+{% block contenido %}
+<h1 style="color: #b42318;">Eliminar {{ titulo_singular|lower }}</h1>
+
+<p>¿Seguro que quieres eliminar <strong>{{ object }}</strong>?</p>
+<p>Esta acción no se puede deshacer y puede borrar también los registros que dependen de este.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="boton boton-peligro">Sí, eliminar</button>
+    <a href="{% url prefijo|add:'_detalle' object.pk %}">Cancelar</a>
+</form>
+{% endblock %}

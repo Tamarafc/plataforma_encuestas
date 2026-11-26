@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}{{ titulo_plural }} | Plataforma de Encuestas{% endblock %}
+
+{% block contenido %}
+<h1 style="color: #147d92;">{{ titulo_plural }}</h1>
+
+<p><a class="boton" href="{% url prefijo|add:'_crear' %}">+ Crear {{ titulo_singular|lower }}</a></p>
+
+{% if filas %}
+<div style="overflow-x: auto;">
+    <table>
+        <thead>
+            <tr>
+                {% for columna in columnas %}<th>{{ columna }}</th>{% endfor %}
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in filas %}
+            <tr>
+                {% for valor in fila.valores %}<td>{{ valor }}</td>{% endfor %}
+                <td class="acciones">
+                    <a href="{% url prefijo|add:'_detalle' fila.pk %}">Ver</a>
+                    <a href="{% url prefijo|add:'_editar' fila.pk %}">Editar</a>
+                    <a href="{% url prefijo|add:'_eliminar' fila.pk %}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>Aún no hay registros.</p>
+{% endif %}
+{% endblock %}
