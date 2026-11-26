@@ -138,8 +138,10 @@ class Respuesta(models.Model):
     opcion = models.ForeignKey(Opcion, on_delete=models.SET_NULL, null=True, blank=True)
     texto_respuesta = models.TextField(blank=True)
     created_at = models.DateTimeField(default=timezone.now)
+
     class Meta:
         unique_together = ('participacion', 'pregunta')
+
     def clean(self):
         if not self.participacion_id or not self.pregunta_id:
             return
@@ -153,9 +155,16 @@ class Respuesta(models.Model):
         elif self.pregunta.obligatoria and not self.texto_respuesta.strip():
             raise ValidationError("Esta pregunta es obligatoria, escribe una respuesta.")
 
+    def __str__(self):
+        return f"Respuesta de {self.participacion.participante} a '{self.pregunta.texto[:30]}'"
+
+
 class HistorialEstado(models.Model):
     encuesta = models.ForeignKey(Encuesta, on_delete=models.CASCADE, related_name='historial')
     estado_anterior = models.CharField(max_length=10)
     estado_nuevo = models.CharField(max_length=10)
     cambiado_por = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
     fecha = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        return f"{self.encuesta}: {self.estado_anterior} → {self.estado_nuevo}"
