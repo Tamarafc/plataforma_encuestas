@@ -57,3 +57,23 @@ Para comprobar la página personalizada de error, visita `http://127.0.0.1:8000/
    python manage.py createsuperuser
 6. Levantar el servidor y entrar a http://127.0.0.1:8000/admin/:
    python manage.py runserver
+
+   ## CRUD web (Evaluación 3)
+
+CRUD completo con vistas basadas en clases (ListView, DetailView, CreateView, UpdateView y DeleteView) para las 6 entidades. No se omitió ninguna vista, por lo que no hay justificaciones técnicas.
+
+| Entidad | Lista | Crear | Detalle | Editar | Eliminar |
+|---|---|---|---|---|---|
+| Encuestas | `/encuestas/` | `/encuestas/crear/` | `/encuestas/<id>/` | `/encuestas/<id>/editar/` | `/encuestas/<id>/eliminar/` |
+| Preguntas | `/preguntas/` | `/preguntas/crear/` | `/preguntas/<id>/` | `/preguntas/<id>/editar/` | `/preguntas/<id>/eliminar/` |
+| Opciones | `/opciones/` | `/opciones/crear/` | `/opciones/<id>/` | `/opciones/<id>/editar/` | `/opciones/<id>/eliminar/` |
+| Participaciones | `/participaciones/` | `/participaciones/crear/` | `/participaciones/<id>/` | `/participaciones/<id>/editar/` | `/participaciones/<id>/eliminar/` |
+| Respuestas | `/respuestas/` | `/respuestas/crear/` | `/respuestas/<id>/` | `/respuestas/<id>/editar/` | `/respuestas/<id>/eliminar/` |
+| Historial | `/historial/` | `/historial/crear/` | `/historial/<id>/` | `/historial/<id>/editar/` | `/historial/<id>/eliminar/` |
+
+- **Acceso:** la única vista pública es la bienvenida (`/`). Todo el CRUD exige iniciar sesión en `/login/` (`LoginRequiredMixin`). El cierre de sesión es `/logout/`.
+- **Formularios:** `core/forms.py` define un `ModelForm` por entidad, con campos explícitos y widgets personalizados.
+- **Vistas:** `core/views.py` (vistas base reutilizables y una clase por operación y entidad). Las rutas están en `core/urls.py`.
+- **Plantillas:** `core/templates/core/crud/` (lista, detalle, formulario y confirmación de eliminación) y `core/templates/registration/login.html`.
+- **Estado de la encuesta:** no se edita desde el formulario. Cambia con `cambiar_estado()`, que valida las transiciones y registra el historial.
+- **Evidencias:** `Evidencias_Eva3.pdf`.
